@@ -1,0 +1,25 @@
+{
+  "name": "developing-sloop-onboarding",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview",
+    "firebase:deploy": "npm run build && npx firebase-tools deploy --only hosting"
+  },
+  "dependencies": {
+    "@fontsource/geologica": "^5.2.8",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.9"
+  }
+}
