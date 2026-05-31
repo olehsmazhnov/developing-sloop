@@ -1,0 +1,73 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.icon-button {
+  position: absolute;
+  top: 20px;
+  left: max(16px, 8.889vw);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-ink);
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.icon-button:disabled {
+  cursor: default;
+}
+
+.icon-button:not(:disabled):hover {
+  background: var(--color-track);
+  transform: translateX(-2px);
+}
+
+.header-progress {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: min(1024px, 71.111vw);
+  transform: translateX(-50%);
+}
+
+.header-progress__track {
+  height: 8px;
+  overflow: hidden;
+  background: var(--color-track);
+  border-radius: 999px;
+}
+
+.header-progress__fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: inherit;
+  transition: width 220ms ease;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    height: 64px;
+  }
+
+  .icon-button {
+    top: 16px;
+    left: 16px;
+  }
+
+  .header-progress {
+    top: 28px;
+    width: calc(100vw - 96px);
+  }
+}

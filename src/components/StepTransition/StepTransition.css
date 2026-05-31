@@ -1,0 +1,55 @@
+.step-transition {
+  display: grid;
+  width: 100%;
+  place-items: start center;
+  overflow: hidden;
+}
+
+.step-transition__panel {
+  display: grid;
+  width: 100%;
+  place-items: start center;
+}
+
+.step-transition__panel--exit {
+  pointer-events: none;
+}
+
+.step-transition__panel--exit-forward {
+  animation: step-exit-forward 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-transition__panel--exit-backward {
+  animation: step-exit-backward 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes step-exit-forward {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes step-exit-backward {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-transition {
+    overflow: visible;
+  }
+
+  .step-transition__panel--exit-forward,
+  .step-transition__panel--exit-backward {
+    animation: none;
+  }
+}
